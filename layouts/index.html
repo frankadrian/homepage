@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{ partial "header.html" . }}
+<section class="main">
+  <div class="hero">
+    <h1 class="hero__title">Ihr Partner für KI-Transformation</h1>
+    <p class="hero__text">
+      Ich begleite Sie als <strong>KI-Berater</strong> bei der strategischen Planung und praktischen Umsetzung von KI-Lösungen. Lassen Sie uns gemeinsam die Zukunft gestalten.
+    </p>
+    <a href="/about/" class="hero__cta">Mehr über mich erfahren</a>
+  </div>
+
+  <section class="services">
+    <div class="service-card">
+      <h3>KI-Strategie</h3>
+      <p>Entwicklung einer maßgeschneiderten KI-Roadmap für Ihr Unternehmen.</p>
+    </div>
+    <div class="service-card">
+      <h3>Implementierung</h3>
+      <p>Bau von Prototypen und Integration von LLMs in bestehende Systeme.</p>
+    </div>
+    <div class="service-card">
+      <h3>Workshops</h3>
+      <p>Befähigung Ihrer Teams im Umgang mit generativer KI.</p>
+    </div>
+    <div class="service-card">
+      <h3>Architektur-Review</h3>
+      <p>Prüfung von Projekten, die mit KI generiert wurden: Trägt die Architektur, und was sollte verbessert werden?</p>
+    </div>
+  </section>
+
+  <header class="list-header">
+    <h2 class="list-label">Aktuelle Artikel & Einblicke</h2>
+  </header>
+  
+  <section class="post-list">
+    {{ $paginator := .Paginate (where .Site.RegularPages "Type" "post") (index .Site.Params "paginate" | default 10) }}
+    {{ if ne $paginator.TotalPages 0 }}
+      {{ range $paginator.Pages.ByDate.Reverse }}
+        {{ .Render "summary" }}
+      {{ end }}
+    {{ else }}
+      <p>Bisher keine Beiträge vorhanden.</p>
+    {{ end }}
+
+    {{ if gt $paginator.TotalPages 1 }}
+    <footer class="list-footer">
+      <nav class="pagination">
+        <h3 class="offscreen">Pagination</h3>
+        {{ if $paginator.HasPrev }}
+          <a class="pagination-previous" href="{{ $paginator.Prev.URL }}">← Neuere Beiträge</a>
+        {{ end }}
+        {{ if $paginator.HasNext }}
+          <a class="pagination-next" href="{{ $paginator.Next.URL }}">Ältere Beiträge →</a>
+        {{ end }}
+      </nav>
+    </footer>
+    {{ end }}
+  </section>
+</section>
+{{ partial "footer.html" . }}
+{{ end }}
