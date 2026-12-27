@@ -20,6 +20,7 @@ Mit einem starken Fundament als Senior Software Engineer (seit 2016) und Erfahru
 - **KI-Strategieberatung**: Identifikation von Mehrwerten durch KI in Ihrem spezifischen Geschäftskontext.
 - **Individuelle KI-Lösungen**: Entwicklung von Prototypen und Skalierung von KI-Anwendungen (LLMs, Automatisierung, RAG).
 - **Workshops & Training**: Befähigung von Teams zur effektiven Nutzung von KI-Tools.
+- **Architektur-Review**: Prüfung von Projekten, die mit KI generiert wurden, auf eine tragfähige Architektur und sinnvolle Verbesserungen.
 
 In meiner Freizeit fahre ich gerne Rad und kümmere mich um meinen Schrebergarten in Hamburg. Ich bin davon überzeugt, dass die beste Technologie diejenige ist, die reale Probleme löst und dabei zugänglich und ethisch bleibt.
 
