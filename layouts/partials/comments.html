@@ -1,0 +1,15 @@
+{{- /* Disqus is loaded by scripts/index.js after a click, because it sends data to the USA */ -}}
+{{- $english := eq .Params.contentLang "en" -}}
+<div id="disqus_thread" tabindex="-1">
+  <div class="comments-consent">
+    {{ if $english }}
+    <p>Comments are provided by Disqus. When you load them, your IP address and usage data are sent to Disqus in the USA, and Disqus may set cookies and use the data for advertising. Details are in the <a href="{{ "datenschutz/" | relURL }}#kommentare" lang="de">Datenschutzerklärung</a>.</p>
+    <button type="button" class="comments-load" data-shortname="{{ .Site.DisqusShortname }}">Load comments</button>
+    <p class="comments-error" role="alert" hidden>The comments could not be loaded. Please try again later.</p>
+    {{ else }}
+    <p>Die Kommentare stellt Disqus bereit. Wenn Sie sie laden, werden Ihre IP-Adresse und Nutzungsdaten an Disqus in den USA übertragen. Disqus kann dabei Cookies setzen und die Daten für Werbung verwenden. Details stehen in der <a href="{{ "datenschutz/" | relURL }}#kommentare">Datenschutzerklärung</a>.</p>
+    <button type="button" class="comments-load" data-shortname="{{ .Site.DisqusShortname }}">Kommentare laden</button>
+    <p class="comments-error" role="alert" hidden>Die Kommentare konnten nicht geladen werden. Bitte versuchen Sie es später noch einmal.</p>
+    {{ end }}
+  </div>
+</div>

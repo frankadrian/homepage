@@ -21,13 +21,11 @@ Smartsteuer [exportiert](https://office.lexware.de/partner/smartsteuer/) werden.
 
 Mit Smartsteuer kann man seine persönliche Steuererklärung problemlos selber erledigen.
 
-Sichert euch einen Rabatt indem ihr folgende affiliate links verwendet (Werbung):
+{{< ad-notice >}}Die folgenden zwei Links sind Affiliate-Links. Wenn ihr darüber einen Vertrag abschließt, erhalte ich eventuell eine Provision.{{< /ad-notice >}}
+
+Sichert euch einen Rabatt, indem ihr folgende Links verwendet:
 
 
 [Lexware Office mehr Infos](https://www.awin1.com/awclick.php?gid=508718&mid=13787&awinaffid=1456770&linkid=3827001&clickref=)
 
 [In weniger als 1 Minute registrieren und sofort mit der Steuererklärung beginnen.](https://www.awin1.com/awclick.php?gid=364452&mid=15043&awinaffid=1456770&linkid=2397464&clickref=)
-
-[![lexware office](https://www.awin1.com/cshow.php?s=3734419&v=13787&q=499854&r=1456770)](https://www.awin1.com/cread.php?s=3734419&v=13787&q=499854&r=1456770)
-
-[![smartsteuer](https://www.awin1.com/cshow.php?s=3877171&v=15043&q=513597&r=1456770)](https://www.awin1.com/cread.php?s=3877171&v=15043&q=513597&r=1456770)

@@ -41,6 +41,15 @@ copyright = "© This post is licensed under a Creative Commons Attribution-NonCo
 [taxonomies]
   tag = "tags"
 
+# Uploads are also readable as assets, so templates can create small previews
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/uploads"
+    target = "assets/uploads"
+
 # Add your own params here
 [params]
   author = "Frank Adrian"

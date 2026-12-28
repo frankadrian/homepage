@@ -4,6 +4,7 @@ date: 2018-11-09 18:01:11 +0000
 layout: about
 weight: 20
 comments: false
+description: "Frank Adrian ist KI-Berater und Software-Experte aus Hamburg: KI-Strategie, individuelle KI-Lösungen, Workshops und Architektur-Reviews."
 menu:
   main:
     weight: 20
@@ -25,3 +26,5 @@ Mit einem starken Fundament als Senior Software Engineer (seit 2016) und Erfahru
 In meiner Freizeit fahre ich gerne Rad und kümmere mich um meinen Schrebergarten in Hamburg. Ich bin davon überzeugt, dass die beste Technologie diejenige ist, die reale Probleme löst und dabei zugänglich und ethisch bleibt.
 
 Wenn Sie einen Partner für den Start Ihrer KI-Reise suchen oder bestehende Prozesse optimieren möchten, lassen Sie uns in Kontakt treten! 🚀
+
+Schreiben Sie mir an [fa@frankadrian.net](mailto:fa@frankadrian.net). Hilfreich sind drei Angaben: was Sie erreichen möchten, wo Sie heute stehen und bis wann Sie ein Ergebnis brauchen.

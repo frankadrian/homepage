@@ -12,6 +12,8 @@ contentLang = "en"
 Recently a client needed some data from his influxdb linked to an Excel sheet. 
 This can be achieved with a Power Query, from your Excel Workbook choose **Data -> Get Data (Power Query) -> Blank query**
 
+<!--more-->
+
 ![blank-power-query.png](/uploads/blank-power-query.png)
 
 Replace the existing code with the following code:

@@ -22,10 +22,6 @@ menuToggle &&
     }
   });
 
-// Medium zoom init
-var zoomables = document.querySelectorAll('.zoomable > img, img.zoomable');
-zoomables.length && mediumZoom(zoomables);
-
 // Random emoji for 404 error message.
 function randomErrorEmoji() {
   var error = document.getElementsByClassName('error-emoji')[0];
@@ -53,7 +49,7 @@ randomErrorEmoji();
 /* eslint-disable no-undef */
 var lastPosition = 0;
 var ticking = false;
-window.addEventListener('scroll', function() {
+toTopBtn && window.addEventListener('scroll', function() {
   lastPosition = body.scrollTop === 0 ? html.scrollTop : body.scrollTop;
   if (!ticking) {
     window.requestAnimationFrame(function() {
@@ -68,9 +64,31 @@ window.addEventListener('scroll', function() {
   ticking = true;
 });
 
-// Smooth Scroll to top when click toTopBtn
-var scroll = new SmoothScroll('a[href*="#"]');
+// Scroll to top when click toTopBtn
 toTopBtn &&
   toTopBtn.addEventListener('click', function() {
-    scroll.animateScroll(0);
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  });
+
+// Disqus is only contacted after the visitor asked for the comments
+var loadComments = document.querySelector('.comments-load');
+loadComments &&
+  loadComments.addEventListener('click', function() {
+    var thread = document.getElementById('disqus_thread');
+    var consent = document.querySelector('.comments-consent');
+    var script = document.createElement('script');
+    script.src = 'https://' + loadComments.dataset.shortname + '.disqus.com/embed.js';
+    script.setAttribute('data-timestamp', String(+new Date()));
+    loadComments.disabled = true;
+    script.addEventListener('load', function() {
+      consent.remove();
+      thread.focus();
+    });
+    script.addEventListener('error', function() {
+      script.remove();
+      loadComments.disabled = false;
+      document.querySelector('.comments-error').hidden = false;
+    });
+    document.body.appendChild(script);
   });

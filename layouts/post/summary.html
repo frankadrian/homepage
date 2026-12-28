@@ -4,7 +4,21 @@
     <p class="post-meta">@{{ if isset .Params "author" }}{{ .Params.author }}{{ else }}{{ .Site.Params.author }}{{ end }} · {{ .Date.Format "Jan 2, 2006" }} · {{ .ReadingTime }} min read</p>
   </header>
   {{ if isset .Params "cover" }}
-    <img class="post-cover" src="{{ .Params.cover }}" alt="{{ .Title }}" lazyload="on">
+    {{ $image := resources.Get .Params.cover }}
+    {{ if $image }}
+      {{ $srcset := slice }}
+      {{ $large := cond (gt $image.Width 960) 960 $image.Width }}
+      {{ range slice 480 $large }}
+        {{ if and (gt $image.Width 480) (ge $image.Width .) }}
+          {{ $srcset = $srcset | append (printf "%s %dw" ($image.Resize (printf "%dx webp q75" .)).RelPermalink .) }}
+        {{ end }}
+      {{ end }}
+      {{ $small := $image }}
+      {{ if gt $image.Width 480 }}{{ $small = $image.Resize "480x webp q75" }}{{ end }}
+      <img class="post-cover" src="{{ $small.RelPermalink }}"{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: 800px) 100vw, 240px"{{ end }} width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ .Title }}" loading="lazy">
+    {{ else }}
+      <img class="post-cover" src="{{ .Params.cover }}" alt="{{ .Title }}" loading="lazy">
+    {{ end }}
   {{ end }}
   <p class="post-summary">{{ .Summary | plainify | htmlUnescape }}</p>
   <footer class="post-footer">
