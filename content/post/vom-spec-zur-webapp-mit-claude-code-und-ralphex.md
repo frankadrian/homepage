@@ -2,8 +2,7 @@
 author = "Frank Adrian"
 comments = true
 cover = "/uploads/die-guten-worte.png"
-date = 2026-12-28T20:00:00+01:00
-draft = true
+date = 2026-12-28T20:50:00+01:00
 tags = ["ki", "claude code", "ralphex", "impeccable", "web development"]
 title = "Vom Spec zur Webapp: mein Workflow mit Claude Code und ralphex"
 +++
