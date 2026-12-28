@@ -76,12 +76,13 @@ var loadComments = document.querySelector('.comments-load');
 loadComments &&
   loadComments.addEventListener('click', function() {
     var thread = document.getElementById('disqus_thread');
+    var consent = document.querySelector('.comments-consent');
     var script = document.createElement('script');
     script.src = 'https://' + loadComments.dataset.shortname + '.disqus.com/embed.js';
     script.setAttribute('data-timestamp', String(+new Date()));
     loadComments.disabled = true;
     script.addEventListener('load', function() {
-      document.querySelector('.comments-consent').remove();
+      consent.remove();
       thread.focus();
     });
     script.addEventListener('error', function() {
