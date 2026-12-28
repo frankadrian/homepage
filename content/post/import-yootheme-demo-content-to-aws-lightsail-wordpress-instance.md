@@ -7,6 +7,7 @@ tags = ["wordpress", "yootheme"]
 title = "Easy setup of yootheme wordpress on aws lightsail"
 
 contentLang = "en"
+summary = "How to set up WordPress with the YOOtheme Pro theme on AWS Lightsail: launch the instance, enable HTTPS, install the theme and add pages from the demo content."
 +++
 
 1. Lauch aws light sail instance

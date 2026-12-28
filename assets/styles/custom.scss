@@ -127,6 +127,16 @@ $ai-gradient: linear-gradient(135deg, $ai-primary 0%, $ai-secondary 100%);
   }
 }
 
+.service-card .service-card__example {
+  margin-top: 0.75rem;
+
+  a {
+    color: $ai-primary;
+    font-weight: 600;
+    opacity: 1;
+  }
+}
+
 .post-list {
   padding-top: 1rem;
 }
