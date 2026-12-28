@@ -6,6 +6,7 @@ draft = true
 tags = ["web development", "aws", "angular", "code deploy", "code build"]
 title = "Deploy Angular apps using AWS Code Deploy Build"
 
+contentLang = "en"
 +++
 Draft
 

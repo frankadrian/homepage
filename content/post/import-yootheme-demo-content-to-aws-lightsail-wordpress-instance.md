@@ -6,6 +6,7 @@ date = 2019-05-20T16:36:00Z
 tags = ["wordpress", "yootheme"]
 title = "Easy setup of yootheme wordpress on aws lightsail"
 
+contentLang = "en"
 +++
 
 1. Lauch aws light sail instance
@@ -24,4 +25,4 @@ title = "Easy setup of yootheme wordpress on aws lightsail"
 1. Go to "Homepage Settings" -> Select "A static page" -> "Add New Page" -> name it "home" or what ever you like
 2. Go back, select "Builder" -> "Library" and select demo page you want to have, publish the changes and you can start customising the pages
 
-Repeat step 8 as many times as you require :)
+To add more pages, repeat both steps of this section (add a new static page, then choose a demo page from the library) as many times as you require :)

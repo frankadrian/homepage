@@ -37,6 +37,10 @@ copyright = "© This post is licensed under a Creative Commons Attribution-NonCo
   url = "/tags/"
 
 
+# Only tags are used, so no empty category overview is published
+[taxonomies]
+  tag = "tags"
+
 # Add your own params here
 [params]
   author = "Frank Adrian"

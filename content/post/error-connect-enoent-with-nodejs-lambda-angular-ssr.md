@@ -5,6 +5,7 @@ date = "2019-05-21T22:00:00+00:00"
 tags = ["aws-lambda", "nodejs", "angular-ssr"]
 title = "AWS Lambda Error: connect ENOENT /tmp/server-*.sock with nodejs lambda angular ssr"
 
+contentLang = "en"
 +++
 ## Background
 

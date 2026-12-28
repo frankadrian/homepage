@@ -1,0 +1,15 @@
+{{- /*
+  Returns the paginator of a list page, or false for all other pages.
+  Hugo keeps the first paginator built for a page, and head.html runs before the
+  list templates, so all of them have to get it from here.
+*/ -}}
+{{- $paginator := false -}}
+{{- $size := .Site.Params.paginate | default 10 -}}
+{{- if .IsHome -}}
+  {{- $paginator = .Paginate (where .Site.RegularPages "Type" "post") $size -}}
+{{- else if and (eq .Kind "section") (eq .Type "project") -}}
+  {{- $paginator = .Paginate (where .Data.Pages "Type" "project") $size -}}
+{{- else if in (slice "section" "term") .Kind -}}
+  {{- $paginator = .Paginate (where .Data.Pages "Type" "post") $size -}}
+{{- end -}}
+{{- return $paginator -}}

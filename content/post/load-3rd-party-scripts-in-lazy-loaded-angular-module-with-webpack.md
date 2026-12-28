@@ -5,6 +5,7 @@ date = "2019-02-26T23:00:00+00:00"
 tags = ["angular", "web-development", "webpack", "typescript", "script-loader"]
 title = "How to lazy load 3rd party scripts globally in Angular using Typescript and webpack"
 
+contentLang = "en"
 +++
 We are busy migrating our web app from AngularJS 1.6 all the way up to Angular 7.  
 For this we needed to migrate our ImageEditor module which allows users to customise images in the web app. For this module we relied on the [TUI image editor](https://github.com/nhnent/tui.image-editor) plugin.

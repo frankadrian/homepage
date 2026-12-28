@@ -14,6 +14,11 @@
 {{- $customStyle := resources.Get (.Site.Params.customStyle | default "styles/custom.scss") | resources.ToCSS | resources.Minify | resources.Fingerprint -}}
 {{- $fontAwesome := "https://use.fontawesome.com/releases/v5.8.1/css/all.css" -}}
 {{- $fontAwesomeIntegrity := "sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" -}}
+{{- /* Follow-up pages of a paginated list are their own canonical address */ -}}
+{{- $canonical := .Permalink -}}
+{{- with partial "paginator.html" . -}}
+  {{- if gt .PageNumber 1 -}}{{- $canonical = .URL | absURL -}}{{- end -}}
+{{- end -}}
   <!-- DNS Prefetch -->
   <link href="//cdn.jsdelivr.net" rel="dns-prefetch">
   <link href="//cdnjs.cloudflare.com" rel="dns-prefetch">
@@ -73,7 +78,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ if isset .Site.Params "seotitle" }}{{ .Site.Params.seotitle }}{{ else }}{{ .Site.Title }}{{ end }}">
   {{ with .Site.Params.description }}<meta property="og:description" content="{{ . }}">{{ end }}
-  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:url" content="{{ $canonical }}">
   <meta property="og:image" content="{{ $avatar.RelPermalink }}">
 
 {{ end }}
@@ -82,7 +87,7 @@
 <meta name="generator" content="Hugo {{ hugo.Version }}">
 
 <!-- Permalink & RSSlink -->
-<link rel="canonical" href="{{ .Permalink }}">
+<link rel="canonical" href="{{ $canonical }}">
 {{ range .AlternativeOutputFormats -}}
   {{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
 {{ end -}}

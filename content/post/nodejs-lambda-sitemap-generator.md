@@ -4,6 +4,7 @@ comments: true
 date: 2019-01-30T23:00:00+00:00
 tags: [web-development, aws, lambda, sitemap-generator]
 title: Lambda function to generate sitemap from mysql
+contentLang: "en"
 ---
 [This](https://github.com/frankadrian/lambda-sitemap-generator) is a simple example of how you can use nodejs to generate a sitemap for your Angular application. [Since Google can now index Angular application](/post/angular-and-seo-for-google-search-console/) a sitemap helps the crawlers to find all your pages.
 

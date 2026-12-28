@@ -6,6 +6,7 @@ date = "2023-10-26T23:00:00+02:00"
 tags = ["influxdb", "excel", "power query"]
 title = "How to import influxdb data to Excel sheet with power query"
 draft = false
+contentLang = "en"
 +++
 
 Recently a client needed some data from his influxdb linked to an Excel sheet. 
@@ -17,8 +18,8 @@ Replace the existing code with the following code:
 ```
 let
     url = "https://localhost:8086",
-    orgName= "MyOrg",
-    token = "MyOrganisation",
+    orgName = "MyOrganisation",
+    token = "MyToken",
     query = Text.ToBinary("
 
 from(bucket: ""climate"")
@@ -50,7 +51,7 @@ in
 - set `url`, `orgName`, `token` and `query` 
 - Flux query goes in the `query` parameter; Note the escaped double quotes ("")
 - replace **https://localhost:8086** with your influxdb host
-- replace **myToken** with an Access Token with Read access to the required Bucket(s)
+- replace **MyToken** with an Access Token with Read access to the required Bucket(s)
 - replace **MyOrganisation** with your organisation name
 - tested with Excel for Mac Version 16.78
 

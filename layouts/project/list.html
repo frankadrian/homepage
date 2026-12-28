@@ -1,7 +1,7 @@
 {{ define "title" }}
   {{ if eq .Data.Singular "tag" }}Tag → {{ .Data.Term }}
   {{ else if eq .Data.Singular "category" }}Category → {{ .Data.Term }}
-  {{ else }}Posts{{ end }}
+  {{ else }}{{ .Title }}{{ end }}
   {{ if isset .Site.Params "seotitle" }} | {{ .Site.Params.seotitle }}{{ else }} | {{ .Site.Title }}{{ end }}
 {{ end }}
 
@@ -11,7 +11,7 @@
     <header class="list-header offscreen">
       <h2 class="list-label">Project List</h2>
     </header>
-    {{ $paginator := .Paginate (where .Data.Pages "Type" "project") (index .Site.Params "paginate" | default 10) }}
+    {{ $paginator := partial "paginator.html" . }}
     {{ if ne $paginator.TotalPages 0 }}
       <div class="projects">
         {{ range $paginator.Pages.ByDate.Reverse }}

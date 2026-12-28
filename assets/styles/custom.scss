@@ -41,6 +41,7 @@ $ai-gradient: linear-gradient(135deg, $ai-primary 0%, $ai-secondary 100%);
     font-weight: 600;
     margin-top: 0.5rem;
     font-size: 0.9rem;
+    opacity: 1;
   }
 }
 
@@ -55,7 +56,8 @@ $ai-gradient: linear-gradient(135deg, $ai-primary 0%, $ai-secondary 100%);
   border-bottom: 1px solid #e2e8f0;
   
   &__title {
-    font-size: 2.5rem;
+    font-size: clamp(1.75rem, 9vw, 2.5rem);
+    overflow-wrap: anywhere;
     font-weight: 800;
     line-height: 1.2;
     margin-bottom: 1.5rem;
@@ -158,6 +160,109 @@ $ai-gradient: linear-gradient(135deg, $ai-primary 0%, $ai-secondary 100%);
   }
 }
 
-.widerr {
-  min-width: 2400px;
+/* Visible keyboard focus, the theme removes the outline */
+a:focus-visible,
+button:focus-visible,
+.scroll-table:focus-visible {
+  outline: 2px solid $ai-primary;
+  outline-offset: 2px;
+}
+
+/* The collapsed mobile menu must not take keyboard focus */
+@media screen and (max-width: 800px) {
+  .site-menu,
+  .social-menu {
+    transition: max-height 0.5s ease-out, margin 0.5s ease-out, visibility 0.5s;
+
+    &.collapsed {
+      visibility: hidden;
+    }
+  }
+}
+
+/* Same look as the round links next to it in the theme */
+.suspension .to-top {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  line-height: 2.5rem;
+  color: #797979;
+  background-color: #fafafa;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  cursor: pointer;
+  transition: all ease-out 0.5s;
+
+  &:not(.is-hide) {
+    display: block;
+  }
+
+  &:hover {
+    color: #ffffff;
+    background-color: #797979;
+    border-color: #797979;
+  }
+
+  & + a {
+    margin-top: 1rem;
+  }
+}
+
+.post-detail .post-footer .post-copyright {
+  opacity: 1;
+}
+
+.post-content,
+.post-summary,
+.project-summary {
+  overflow-wrap: anywhere;
+}
+
+.project-detail-cover {
+  max-width: 100%;
+  border-radius: 0.5rem;
+}
+
+/* Wide tables scroll on their own, header row and first column stay visible */
+.scroll-table {
+  max-height: 80vh;
+  margin: 2rem 0;
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  word-break: normal;
+  overflow-wrap: normal;
+
+  table {
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  th,
+  td {
+    max-width: 14rem;
+    background: #ffffff;
+    text-align: left;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  th:first-child,
+  td:first-child {
+    position: sticky;
+    left: 0;
+    border-right: 1px solid #e2e8f0;
+  }
+
+  thead th:first-child {
+    z-index: 2;
+  }
 }

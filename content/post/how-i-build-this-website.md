@@ -6,6 +6,7 @@ date = "2018-11-10T13:13:38+00:00"
 tags = ["web development", "aws", "hugo"]
 title = "How I build this website"
 
+contentLang = "en"
 +++
 This post outlines how I initially built this website, using a couple of services and open source projects, all in the cloud and (almost) completely for "free" (excluding the domain name (you could use github pages for free) and provided you stay in the [free tier](https://aws.amazon.com/free/?awsf.Free%20Tier%20Types=categories%23alwaysfree)).
 

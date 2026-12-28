@@ -6,11 +6,12 @@ tags: ["travel", "namibia", "big daddy", "dune 47","hiking"]
 date: 2023-01-25T13:06:25+02:00
 draft: false
 type: post
+contentLang: "en"
 ---
 
 Sossusvlei has become one of Namibia's main tourist attractions. It is located in the South Western part of the Country
 and the closest “town” is Sesriem. I say “town” because this literally only consists of a petrol (gas) station.
-Sossusvlei is located in the Namib Desert, the oldest and driest desert in the world. It is located at the end of a
+Sossusvlei is located in the Namib Desert, the oldest desert in the world. It is located at the end of a
 river which is called the Tsauchab. The Tsauchab river flows from the Naukluft mountains and ends where the dunes start
 to become bigger and bigger. Here for many years water collected and formed several clay pans among which are Deadvlei
 and Sossusvlei.
@@ -67,7 +68,7 @@ Once you reached the 4x4 parking spot you can get ready to start your hike.
 
 
 
-## What to except
+## What to expect {#what-to-except}
 
 Most people first visit Dune 45, which is on the way to Sossusvlei, and from here they continue to Dune 47, which
 apparently is the highest Dune in the World. Dune 47 is also called Big Daddy because of its size.

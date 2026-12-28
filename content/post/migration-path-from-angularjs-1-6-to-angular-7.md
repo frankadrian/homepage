@@ -7,4 +7,5 @@ draft = true
 tags = []
 title = "Migration path from AngularJS 1.6 to Angular 7"
 
+contentLang = "en"
 +++

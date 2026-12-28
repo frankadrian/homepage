@@ -1,5 +1,8 @@
-var cacheName = 'hugo-nuo-v5';
+{{- $avatar := resources.Get (.Site.Params.avatar | default "images/avatar.png") -}}
+{{- $customStyle := resources.Get (.Site.Params.customStyle | default "styles/custom.scss") | resources.ToCSS | resources.Minify | resources.Fingerprint -}}
+var cacheName = 'hugo-nuo-v6';
 var filesToCache = [
+  './',
   '404.html',
   'favicon.ico',
   'manifest.json',
@@ -11,11 +14,10 @@ var filesToCache = [
   'icons/icon-192x192.png',
   'icons/icon-256x256.png',
   'icons/icon-512x512.png',
-  'images/avatar.png',
+  '{{ $avatar.RelPermalink }}',
   'images/grey-prism.svg',
-  'images/qrcode.jpg',
   'styles/main-rendered.min.css',
-{{ with .Site.Params.customStyle }}'styles/custom.min.css',{{ end }}
+{{ with .Site.Params.customStyle }}'{{ $customStyle.RelPermalink }}',{{ end }}
   'scripts/index.min.js',
 
 {{ with .Site.Params.fontAwesome }}
@@ -47,18 +49,23 @@ self.addEventListener('install', event => {
 
 // network first
 self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const isOwnFile = new URL(request.url).origin === self.location.origin;
+
   event.respondWith(
-    caches.open(cacheName).then(function(cache) {
-      return fetch(event.request)
-        .then(function(response) {
-          if (response.status === 404) return caches.match('404.html');
-          cache.put(event.request, response.clone());
-          return response;
-        })
-        .catch(function() {
-          return caches.match(event.request);
-        });
-    }),
+    fetch(request)
+      .then(response => {
+        if (response.status === 404 && request.mode === 'navigate') {
+          return caches.match('404.html').then(page => page || response);
+        }
+        if (isOwnFile && response.status === 200) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(cacheName).then(cache => cache.put(request, copy)));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request).then(cached => cached || Response.error())),
   );
 });
 

@@ -1,0 +1,4 @@
+{{- /* Wide Markdown table in its own scroll area, so the page itself keeps its width */ -}}
+<div class="scroll-table" role="region" aria-label="{{ .Get "label" }}" tabindex="0">
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</div>
