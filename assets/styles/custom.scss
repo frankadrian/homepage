@@ -276,3 +276,66 @@ button:focus-visible,
     z-index: 2;
   }
 }
+
+/* The theme shows the footer only on small screens, the legal links are needed everywhere */
+.site-footer {
+  @media screen and (min-width: 801px) {
+    display: block;
+    box-sizing: border-box;
+    margin-left: 20rem;
+    max-width: 70rem;
+    padding: 1.5rem 2rem;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  a {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  .legal-links a {
+    display: inline-block;
+    margin: 0 0.5rem;
+    padding: 0.5rem;
+  }
+}
+
+.comments-consent {
+  margin: 2rem 0;
+  padding: 1rem 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+
+  a {
+    opacity: 1;
+    text-decoration: underline;
+  }
+}
+
+.comments-load {
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: $ai-primary;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+.ad-notice {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid $ai-primary;
+  background: #f5f5ff;
+}
+
+.post-detail .post-title {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}

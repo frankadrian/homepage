@@ -1,0 +1,3 @@
+{{- $ad := in .Destination "awin1.com/" -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $ad }} rel="sponsored noopener"{{ end }}>{{ .Text | safeHTML }}</a>{{ if $ad }} (Anzeige){{ end }}
+{{- /* trim */ -}}

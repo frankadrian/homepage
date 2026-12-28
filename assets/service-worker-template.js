@@ -1,6 +1,8 @@
 {{- $avatar := resources.Get (.Site.Params.avatar | default "images/avatar.png") -}}
 {{- $customStyle := resources.Get (.Site.Params.customStyle | default "styles/custom.scss") | resources.ToCSS | resources.Minify | resources.Fingerprint -}}
-var cacheName = 'hugo-nuo-v6';
+{{- $style := resources.Get "styles/main.scss" | resources.ExecuteAsTemplate "styles/main-rendered.scss" . | resources.ToCSS | resources.Minify | resources.Fingerprint -}}
+{{- $script := resources.Get "scripts/index.js" | resources.Minify | resources.Fingerprint -}}
+var cacheName = 'hugo-nuo-v7';
 var filesToCache = [
   './',
   '404.html',
@@ -16,30 +18,15 @@ var filesToCache = [
   'icons/icon-512x512.png',
   '{{ $avatar.RelPermalink }}',
   'images/grey-prism.svg',
-  'styles/main-rendered.min.css',
+  '{{ $style.RelPermalink }}',
 {{ with .Site.Params.customStyle }}'{{ $customStyle.RelPermalink }}',{{ end }}
+  '{{ $script.RelPermalink }}',
   'scripts/index.min.js',
 
 {{ with .Site.Params.fontAwesome }}
   // FontAwesome
   'https://use.fontawesome.com/releases/v5.7.2/css/all.css',
-{{ else }}
-  // Iconfont
-  'https://at.alicdn.com/t/font_174169_qmgvd10zwbf.woff',
 {{ end }}
-  // smooth-scroll
-  'https://cdn.jsdelivr.net/npm/smooth-scroll@15.0.0/dist/smooth-scroll.min.js',
-
-  // medium-zoom
-  'https://cdn.jsdelivr.net/npm/medium-zoom@1.0.2/dist/medium-zoom.min.js',
-
-  // Video.js
-  'https://cdn.jsdelivr.net/npm/video.js@7.3.0/dist/video-js.min.css',
-  'https://cdn.jsdelivr.net/npm/video.js@7.3.0/dist/video.min.js',
-
-  // MathJax
-  'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML',
-  'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js?V=2.7.5',
 ];
 
 // Cache the application assets
