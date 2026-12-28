@@ -4,7 +4,7 @@ comments = true
 cover = "/uploads/die-guten-worte.png"
 date = 2026-12-28T20:00:00+01:00
 draft = true
-tags = ["ki", "claude code", "ralphex", "web development"]
+tags = ["ki", "claude code", "ralphex", "impeccable", "web development"]
 title = "Vom Spec zur Webapp: mein Workflow mit Claude Code und ralphex"
 +++
 [Die guten Worte](https://diegutenworte.de/) hilft Angehörigen, eine persönliche Trauerrede zu schreiben. Am 25. Dezember lag im Repository noch keine Zeile Anwendungscode, am Abend des 26. war die Website online. Dazwischen lagen ein Spec, ein Plan mit zehn Aufgaben und ein Tool, das ihn abgearbeitet hat: ralphex.
@@ -13,7 +13,9 @@ title = "Vom Spec zur Webapp: mein Workflow mit Claude Code und ralphex"
 
 ## 1. Zuerst das Spec
 
-Der erste Commit im Projekt enthält keine Anwendung, sondern nur Dokumente und einen einfachen Prototyp. Entstanden sind sie zusammen mit Claude:
+Das Spec habe ich mit Claude angelegt, indem ich einfach mit ihm gesprochen habe. Dabei habe ich ihm so viele Details und so viel Kontext wie möglich über das Produkt gegeben.
+
+Der erste Commit im Projekt enthält deshalb noch keine Anwendung, sondern das Ergebnis dieser Gespräche:
 
 - **Wissen zum Projekt:** Produkt, Markt, Technik und Entscheidungen, jeweils in einer eigenen kurzen Datei.
 - **Prototyp:** eine einzelne HTML-Datei, die Ablauf und Texte des Fragebogens zeigt.
@@ -22,11 +24,13 @@ Der erste Commit im Projekt enthält keine Anwendung, sondern nur Dokumente und 
 
 In der Datei mit den Entscheidungen steht, was ich festgelegt habe, was ein Vorschlag von Claude ist und was noch offen ist. So lässt sich später nachlesen, warum etwas so gebaut wurde.
 
-## 2. Das Design selbst auswählen
+## 2. Das Design mit Impeccable
 
-Vor dem Start gab es drei Entwürfe für die Startseite. Ich habe mich für die Richtung „Kaffeetafel“ entschieden. Sie wurde in einer `DESIGN.md` beschrieben, mit einem Bild als Vorlage.
+Für das Design habe ich [Impeccable](https://impeccable.style/) verwendet, einen Open-Source-Skill für Claude Code. Er gibt Claude Gestaltungswissen mit und hilft, den typischen KI-Look zu vermeiden.
 
-Im Plan steht dazu ausdrücklich, dass ralphex diese Richtung umsetzt und nicht ändert. Offene Gestaltungsfragen soll es für mich notieren, statt sie selbst zu entscheiden.
+Impeccable hat mir drei Vorschläge für die Startseite gemacht: „Dia-Abend“, „Kaffeetafel“ und „Mixtape“. Ich habe mich für die „Kaffeetafel“ entschieden. Sie wurde in einer `DESIGN.md` beschrieben, mit einem Bild als Vorlage.
+
+Im Plan steht dazu ausdrücklich, dass ralphex diese Richtung umsetzt und nicht ändert. Offene Gestaltungsfragen soll es für mich notieren, statt sie selbst zu entscheiden. Auch während der Umsetzung kam Impeccable zum Einsatz: für neue Seiten, den Feinschliff und eine Prüfung am Ende.
 
 ## 3. Der Plan
 
@@ -88,8 +92,8 @@ Hier kamen auch die Entscheidungen, die kein Plan vorwegnehmen konnte. Geplant w
 
 ## Kurz zusammengefasst
 
-1. Spec schreiben: Produkt, Technik, Regeln und Entscheidungen.
-2. Design selbst festlegen.
+1. Mit Claude über das Produkt sprechen, viel Kontext geben und daraus das Spec erstellen.
+2. Mit Impeccable Designvorschläge machen lassen und selbst einen auswählen.
 3. Plan mit kleinen Aufgaben und klaren Prüfbefehlen erstellen.
 4. ralphex ausführen und reviewen lassen.
 5. Mit echten Diensten testen, selbst entscheiden und in kleinen Schritten weitermachen.
